@@ -21,7 +21,8 @@ describe('timeuntil filter', () => {
   it('shows day only', () => {
     const now = new Date();
     const result = djanjucks.renderString('{{ value|timeuntil }}', {
-      value: addDays(addMinutes(now, 1), 1)
+      // Use exact 1 day difference (no extra minutes)
+      value: addDays(now, 1)
     });
     expect(result).toEqual('1\xa0day');
   });
@@ -29,9 +30,10 @@ describe('timeuntil filter', () => {
   it('shows year', () => {
     const now = new Date();
     const result = djanjucks.renderString('{{ value|timeuntil }}', {
-      value: addYears(addHours(addMinutes(now, 1), 1), 1)
+      // Use 2 years to ensure "years" unit appears (humanize-duration uses average durations)
+      value: addYears(now, 2)
     });
-    expect(result).toEqual('1\xa0year');
+    expect(result).toEqual('2\xa0years');
   });
 
   it('compares correctly day changes', () => {

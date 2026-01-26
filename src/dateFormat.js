@@ -3,7 +3,9 @@ import {
   getMonth,
   getDaysInMonth,
   isLeapYear,
-  getISOYear
+  getISOWeekYear,
+  getDay,
+  getDayOfYear
 } from 'date-fns';
 
 const DATE_FORMAT_REGEX = /([aAbBcdDeEfFgGhHiIjlLmMnNoOPrsStTUuwWyYzZ])/;
@@ -50,12 +52,12 @@ class Formatter {
 
 class TimeFormat extends Formatter {
   a() {
-    const time = format(this.data, 'a');
+    const time = format(this.data, 'aaa'); // 'am' or 'pm'
     return `${time[0]}.${time[1]}.`;
   }
 
   A() {
-    return format(this.data, 'A');
+    return format(this.data, 'aaa').toUpperCase(); // 'AM' or 'PM'
   }
 
   B() {
@@ -138,11 +140,13 @@ class DateFormat extends TimeFormat {
   }
 
   d() {
-    return format(this.data, 'DD');
+    // Day of month with leading zeros (01-31)
+    return format(this.data, 'dd');
   }
 
   D() {
-    return format(this.data, 'ddd');
+    // Abbreviated weekday name (Mon, Tue, etc.)
+    return format(this.data, 'EEE');
   }
 
   E() {
@@ -159,11 +163,13 @@ class DateFormat extends TimeFormat {
   }
 
   j() {
-    return format(this.data, 'D');
+    // Day of month without leading zeros (1-31)
+    return format(this.data, 'd');
   }
 
   l() {
-    return format(this.data, 'dddd');
+    // Full weekday name (Monday, Tuesday, etc.)
+    return format(this.data, 'EEEE');
   }
 
   L() {
@@ -187,7 +193,8 @@ class DateFormat extends TimeFormat {
   }
 
   o() {
-    return getISOYear(this.data);
+    // ISO-8601 week-numbering year
+    return getISOWeekYear(this.data);
   }
 
   r() {
@@ -195,8 +202,9 @@ class DateFormat extends TimeFormat {
   }
 
   S() {
-    const day = format(this.data, 'D');
-    const dayWithSuffix = format(this.data, 'Do');
+    // English ordinal suffix for day of month (st, nd, rd, th)
+    const day = format(this.data, 'd');
+    const dayWithSuffix = format(this.data, 'do');
     return dayWithSuffix.replace(day, '');
   }
 
@@ -209,23 +217,28 @@ class DateFormat extends TimeFormat {
   }
 
   w() {
-    return format(this.data, 'd');
+    // Day of week (0=Sunday, 6=Saturday) - Django style
+    return getDay(this.data).toString();
   }
 
   W() {
-    return format(this.data, 'W');
+    // ISO-8601 week number
+    return format(this.data, 'I');
   }
 
   y() {
-    return format(this.data, 'YY');
+    // 2-digit year
+    return format(this.data, 'yy');
   }
 
   Y() {
-    return format(this.data, 'YYYY');
+    // 4-digit year
+    return format(this.data, 'yyyy');
   }
 
   z() {
-    return format(this.data, 'DDD');
+    // Day of year (1-366)
+    return getDayOfYear(this.data).toString();
   }
 }
 

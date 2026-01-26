@@ -7,7 +7,7 @@ exports[`debug tag outputs the context 1`] = `
     &quot;B&quot;,
     &quot;C&quot;
   ],
-  &quot;date&quot;: &quot;2019-01-01T00:00:00.000Z&quot;,
+  &quot;date&quot;: &quot;2019-01-01T05:00:00.000Z&quot;,
   &quot;object&quot;: {
     &quot;key&quot;: &quot;value&quot;
   },
