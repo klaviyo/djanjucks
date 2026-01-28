@@ -1,5 +1,5 @@
 {
-  "name": "djanjucks",
+  "name": "@klaviyo/djanjucks",
   "version": "0.0.3",
   "description": "A Django template engine built on top of Nunjucks.",
   "main": "index.js",
@@ -12,7 +12,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cloudratha/djanjucks.git"
+    "url": "git+https://github.com/klaviyo/djanjucks.git"
   },
   "keywords": [
     "django",
@@ -20,12 +20,12 @@
     "template",
     "templating"
   ],
-  "author": "Gareth Cozens <gareth@cuzzy.dev>",
+  "author": "Daniel Lozada <daniel.lozada@klaviyo.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/cloudratha/djanjucks/issues"
+    "url": "https://github.com/klaviyo/djanjucks/issues"
   },
-  "homepage": "https://github.com/cloudratha/djanjucks#readme",
+  "homepage": "https://github.com/klaviyo/djanjucks#readme",
   "devDependencies": {
     "@babel/cli": "^7.5.0",
     "@babel/core": "^7.5.4",
@@ -48,5 +48,8 @@
     "transform": {
       "^.+\\.js$": "<rootDir>/node_modules/babel-jest"
     }
+  },
+  "publishConfig": {
+    "registry": "https://klaviyo.jfrog.io/artifactory/api/npm/npm-local/"
   }
 }
